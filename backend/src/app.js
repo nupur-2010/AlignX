@@ -9,7 +9,7 @@ app.use(express.urlencoded({ extended: true, limit: "16kb" }));
 app.use(express.static("public"));
 app.use(
     cors({
-        origin: "http://localhost:5173",
+        origin: true,
         credentials: true,
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allowedHeaders: ["Authorization", "Content-Type"],
@@ -35,5 +35,13 @@ app.use("/api/v1/call", callRouter);
 app.use("/api/v1/board", boardRouter);
 app.use("/api/v1/livekit", livekitRouter);
 app.use("/api/v1/meeting", meetingRouter);
+
+const frontendDist = path.join(__dirname, "../../frontend/dist");
+
+app.use(express.static(frontendDist));
+
+app.get("*", (req, res) => {
+    res.sendFile(path.join(frontendDist, "index.html"));
+});
 
 export default app;
