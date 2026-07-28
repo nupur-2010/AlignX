@@ -18,32 +18,37 @@ async function fetchToken() {
     retryDelay = 1000;
 
     clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(fetchToken, SOCKET_TOKEN_REFRESH_INTERVAL);
-
-    if (!socket?.connected) {
-      reconnectSocket();
-    }
+    refreshTimer = setTimeout(scheduledRefresh, SOCKET_TOKEN_REFRESH_INTERVAL);
 
     return currentToken;
   } catch {
     currentToken = null;
     clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(fetchToken, retryDelay);
+    refreshTimer = setTimeout(scheduledRefresh, retryDelay);
     retryDelay = Math.min(retryDelay * 2, MAX_RETRY_DELAY);
     return null;
   }
 }
 
-function reconnectSocket() {
+async function scheduledRefresh() {
+  const token = await fetchToken();
+  if (token) {
+    createSocket();
+  }
+}
+
+function createSocket(token) {
+  const t = token || currentToken;
+  if (!t) return null;
+
   if (socket) {
     socket.removeAllListeners();
     socket.disconnect();
+    socket = null;
   }
 
-  if (!currentToken) return null;
-
   socket = io(BASE, {
-    auth: { token: currentToken },
+    auth: { token: t },
     transports: ["websocket"],
     withCredentials: true,
     reconnection: true,
@@ -54,7 +59,7 @@ function reconnectSocket() {
 
   socket.on("connect_error", (error) => {
     if (error.message === "Unauthorized") {
-      fetchToken();
+      scheduledRefresh();
     }
   });
 
@@ -66,25 +71,7 @@ function reconnectSocket() {
 export async function initSocket() {
   const token = await fetchToken();
   if (!token) { notify(); return null; }
-  if (socket) socket.disconnect();
-  socket = io(BASE, {
-    auth: { token },
-    transports: ["websocket"],
-    withCredentials: true,
-    reconnection: true,
-    reconnectionAttempts: Infinity,
-    reconnectionDelay: 1000,
-    reconnectionDelayMax: 30000,
-  });
-
-  socket.on("connect_error", (error) => {
-    if (error.message === "Unauthorized") {
-      fetchToken();
-    }
-  });
-
-  attachSocketEvents(socket);
-  notify();
+  createSocket(token);
   return socket;
 }
 
