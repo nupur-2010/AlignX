@@ -2,7 +2,7 @@
   "name": "alignx",
   "private": true,
   "scripts": {
-    "build": "cd frontend && npm install && npm run dev && cd ../backend && npm install",
-    "start": "cd backend && npm run dev"
+    "build": "cd frontend && npm install && npm run build && cd ../backend && npm install",
+    "start": "cd backend && npm start"
   }
 }
