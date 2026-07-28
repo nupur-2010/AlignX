@@ -1,0 +1,498 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   AlignX — Premium Design System
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* accent scale */
+  --color-primary-50: var(--ax-primary-50);
+  --color-primary-100: var(--ax-primary-100);
+  --color-primary-200: var(--ax-primary-200);
+  --color-primary-300: var(--ax-primary-300);
+  --color-primary-400: var(--ax-primary-400);
+  --color-primary-500: var(--ax-primary-500);
+  --color-primary-600: var(--ax-primary-600);
+  --color-primary-700: var(--ax-primary-700);
+  --color-primary-800: var(--ax-primary-800);
+  --color-primary-900: var(--ax-primary-900);
+  --color-primary-950: var(--ax-primary-950);
+
+  --color-success-400: var(--ax-success-400);
+  --color-success-500: var(--ax-success-500);
+  --color-warning-400: var(--ax-warning-400);
+  --color-warning-500: var(--ax-warning-500);
+  --color-danger-400: var(--ax-danger-400);
+  --color-danger-500: var(--ax-danger-500);
+
+  --color-bg: var(--ax-bg);
+  --color-bg-elevated: var(--ax-bg-elevated);
+  --color-surface: var(--ax-surface);
+  --color-surface-hover: var(--ax-surface-hover);
+  --color-border: var(--ax-border);
+  --color-border-strong: var(--ax-border-strong);
+
+  --color-text-primary: var(--ax-text-primary);
+  --color-text-secondary: var(--ax-text-secondary);
+  --color-text-tertiary: var(--ax-text-tertiary);
+  --color-text-inverse: var(--ax-text-inverse);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-card: "Outfit", system-ui, sans-serif;
+}
+
+/* ── DARK THEME (default) — Deep aurora gradient space ── */
+.theme-dark {
+  --ax-primary-50: #f5f3ff;
+  --ax-primary-100: #ede9fe;
+  --ax-primary-200: #ddd6fe;
+  --ax-primary-300: #c4b5fd;
+  --ax-primary-400: #a78bfa;
+  --ax-primary-500: #8b5cf6;
+  --ax-primary-600: #7c3aed;
+  --ax-primary-700: #6d28d9;
+  --ax-primary-800: #5b21b6;
+  --ax-primary-900: #4c1d95;
+  --ax-primary-950: #2e1065;
+
+  --ax-success-400: #34d399;
+  --ax-success-500: #10b981;
+  --ax-warning-400: #fbbf24;
+  --ax-warning-500: #f59e0b;
+  --ax-danger-400: #fb7185;
+  --ax-danger-500: #f43f5e;
+
+  --ax-bg: #07050f;
+  --ax-bg-elevated: #0e0a1a;
+  --ax-surface: #151026;
+  --ax-surface-hover: #1f1838;
+  --ax-border: rgba(255, 255, 255, 0.07);
+  --ax-border-strong: rgba(255, 255, 255, 0.14);
+
+  --ax-text-primary: #f8f7fc;
+  --ax-text-secondary: #a8a3b8;
+  --ax-text-tertiary: #6b6680;
+  --ax-text-inverse: #07050f;
+
+  --ax-glass: rgba(21, 16, 38, 0.72);
+  --ax-shadow-glow: 0 0 40px rgba(139, 92, 246, 0.22);
+  --ax-gradient-1: #7c3aed;
+  --ax-gradient-2: #db2777;
+  --ax-gradient-3: #2563eb;
+  --ax-gradient-4: #06b6d4;
+  --ax-card-from: #0f0a22;
+  --ax-card-via: #1a1038;
+  --ax-card-to: #0c0720;
+
+  --ax-logo-icon: #f8f7fc;
+  --ax-logo-dot-1: #c4b5fd;
+  --ax-logo-dot-2: #67e8f9;
+  --ax-logo-dot-3: #6ee7b7;
+  --ax-logo-dot-4: #fcd34d;
+  --ax-logo-dot-5: #fda4af;
+  --ax-logo-dot-6: #93c5fd;
+  --ax-logo-dot-7: #fdba74;
+}
+
+/* ── LIGHT THEME — Soft lavender ivory ── */
+.theme-light {
+  --ax-primary-50: #f5f3ff;
+  --ax-primary-100: #ede9fe;
+  --ax-primary-200: #ddd6fe;
+  --ax-primary-300: #c4b5fd;
+  --ax-primary-400: #8b5cf6;
+  --ax-primary-500: #7c3aed;
+  --ax-primary-600: #6d28d9;
+  --ax-primary-700: #5b21b6;
+  --ax-primary-800: #4c1d95;
+  --ax-primary-900: #2e1065;
+  --ax-primary-950: #1a0a2e;
+
+  --ax-success-400: #10b981;
+  --ax-success-500: #059669;
+  --ax-warning-400: #f59e0b;
+  --ax-warning-500: #d97706;
+  --ax-danger-400: #f43f5e;
+  --ax-danger-500: #e11d48;
+
+  --ax-bg: #f7f5ff;
+  --ax-bg-elevated: #ffffff;
+  --ax-surface: #ffffff;
+  --ax-surface-hover: #f3f0ff;
+  --ax-border: rgba(46, 16, 101, 0.09);
+  --ax-border-strong: rgba(46, 16, 101, 0.16);
+
+  --ax-text-primary: #1a0a2e;
+  --ax-text-secondary: #5d5070;
+  --ax-text-tertiary: #9b8db0;
+  --ax-text-inverse: #ffffff;
+
+  --ax-glass: rgba(255, 255, 255, 0.78);
+  --ax-shadow-glow: 0 0 40px rgba(124, 58, 237, 0.14);
+  --ax-gradient-1: #7c3aed;
+  --ax-gradient-2: #db2777;
+  --ax-gradient-3: #2563eb;
+  --ax-gradient-4: #06b6d4;
+  --ax-card-from: #f8f4ff;
+  --ax-card-via: #f0ecf8;
+  --ax-card-to: #f5f0ff;
+
+  --ax-logo-icon: #6d28d9;
+  --ax-logo-dot-1: #6d28d9;
+  --ax-logo-dot-2: #0891b2;
+  --ax-logo-dot-3: #059669;
+  --ax-logo-dot-4: #d97706;
+  --ax-logo-dot-5: #e11d48;
+  --ax-logo-dot-6: #2563eb;
+  --ax-logo-dot-7: #ea580c;
+}
+
+/* ── EYESHIELD THEME — Warm low-contrast ── */
+.theme-eyeshield {
+  --ax-primary-50: #fdf8ef;
+  --ax-primary-100: #f7edd4;
+  --ax-primary-200: #ecddb5;
+  --ax-primary-300: #d8c88e;
+  --ax-primary-400: #b89d5a;
+  --ax-primary-500: #8f7636;
+  --ax-primary-600: #735d2b;
+  --ax-primary-700: #5c4a25;
+  --ax-primary-800: #48391f;
+  --ax-primary-900: #382d1b;
+  --ax-primary-950: #211914;
+
+  --ax-success-400: #65a30d;
+  --ax-success-500: #4d7c0f;
+  --ax-warning-400: #ca8a04;
+  --ax-warning-500: #a16207;
+  --ax-danger-400: #dc2626;
+  --ax-danger-500: #b91c1c;
+
+  --ax-bg: #f7efdc;
+  --ax-bg-elevated: #faf3e4;
+  --ax-surface: #fcf6e8;
+  --ax-surface-hover: #fff9ee;
+  --ax-border: rgba(80, 65, 40, 0.08);
+  --ax-border-strong: rgba(80, 65, 40, 0.14);
+
+  --ax-text-primary: #3d3223;
+  --ax-text-secondary: #6b5d48;
+  --ax-text-tertiary: #998b73;
+  --ax-text-inverse: #f5f0e6;
+
+  --ax-glass: rgba(252, 246, 232, 0.85);
+  --ax-shadow-glow: 0 0 30px rgba(143, 118, 54, 0.12);
+  --ax-gradient-1: #8f7636;
+  --ax-gradient-2: #b89d5a;
+  --ax-gradient-3: #6b5d48;
+  --ax-gradient-4: #a1885f;
+  --ax-card-from: #fef9ee;
+  --ax-card-via: #fcf3e0;
+  --ax-card-to: #faf0d8;
+
+  --ax-logo-icon: #8f7636;
+  --ax-logo-dot-1: #b89d5a;
+  --ax-logo-dot-2: #998b73;
+  --ax-logo-dot-3: #65a30d;
+  --ax-logo-dot-4: #ca8a04;
+  --ax-logo-dot-5: #dc2626;
+  --ax-logo-dot-6: #475569;
+  --ax-logo-dot-7: #c2410c;
+}
+
+/* ── Base ── */
+* {
+  border-color: var(--ax-border);
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--ax-bg);
+  color: var(--ax-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+}
+
+/* ── Ambient background ── */
+.ax-ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #000005 0%, #020210 40%, #010108 100%),
+    radial-gradient(ellipse 70% 55% at 20% 30%, rgba(124,58,237,0.06), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 65%, rgba(6,182,212,0.04), transparent 50%);
+}
+
+.theme-light .ax-ambient-bg {
+  background:
+    linear-gradient(180deg, #e8e4f0 0%, #f0ecf8 50%, #f5f0ff 100%);
+}
+
+.theme-eyeshield .ax-ambient-bg {
+  background:
+    linear-gradient(180deg, #faf3e0 0%, #f7eccc 50%, #f5e8c0 100%);
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ax-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ax-text-tertiary);
+}
+
+/* ── Utilities ── */
+.ax-surface {
+  background-color: var(--ax-surface);
+}
+.ax-surface-hover {
+  background-color: var(--ax-surface-hover);
+}
+.ax-elevated {
+  background-color: var(--ax-bg-elevated);
+}
+.ax-text-primary {
+  color: var(--ax-text-primary);
+}
+.ax-text-secondary {
+  color: var(--ax-text-secondary);
+}
+.ax-text-tertiary {
+  color: var(--ax-text-tertiary);
+}
+.ax-border {
+  border-color: var(--ax-border);
+}
+.ax-border-strong {
+  border-color: var(--ax-border-strong);
+}
+.ax-glass {
+  background: var(--ax-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.ax-gradient-text {
+  background: linear-gradient(135deg, var(--ax-gradient-1), var(--ax-gradient-4));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.ax-gradient-bg {
+  background: linear-gradient(135deg, var(--ax-gradient-1), var(--ax-gradient-4));
+}
+.ax-gradient-border {
+  position: relative;
+}
+.ax-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--ax-gradient-1), var(--ax-gradient-2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Premium button ── */
+.ax-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--ax-primary-600), var(--ax-primary-500));
+  color: white;
+  transition: all 0.3s ease;
+}
+.ax-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.ax-btn-primary:hover::before {
+  transform: translateX(100%);
+}
+.ax-btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+/* ── Card glow hover ── */
+.ax-card-glow {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ax-card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ax-shadow-glow);
+  border-color: rgba(139, 92, 246, 0.25);
+}
+
+/* ── Icon pill (inner icon colored, container subtle) ── */
+.ax-icon-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: var(--ax-surface);
+  border: 1px solid var(--ax-border);
+  transition: all 0.25s ease;
+}
+.ax-icon-pill svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.group:hover .ax-icon-pill,
+.ax-icon-pill:hover {
+  background: var(--ax-surface-hover);
+  border-color: var(--ax-border-strong);
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* ── Animations ── */
+@keyframes ax-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.35); }
+  50% { box-shadow: 0 0 0 10px rgba(139, 92, 246, 0); }
+}
+@keyframes ax-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes ax-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes ax-spin-slow {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+@keyframes ax-fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ax-scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ax-breathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes ax-slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes ax-slide-in-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ax-animate-fade-in-up {
+  animation: ax-fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ax-animate-scale-in {
+  animation: ax-scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ax-animate-slide-in-right {
+  animation: ax-slide-in-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ax-animate-slide-in-left {
+  animation: ax-slide-in-left 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ax-animate-shimmer {
+  background: linear-gradient(90deg, var(--ax-primary-400) 0%, var(--ax-primary-200) 45%, var(--ax-primary-400) 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ax-shimmer 2.8s linear infinite;
+}
+.ax-animate-float {
+  animation: ax-float 5s ease-in-out infinite;
+}
+.ax-animate-breathe {
+  animation: ax-breathe 4s ease-in-out infinite;
+}
+.ax-animate-pulse-glow {
+  animation: ax-pulse-glow 2.5s infinite;
+}
+.ax-animate-spin-slow {
+  animation: ax-spin-slow 8s linear infinite;
+}
+
+/* ── Logo animation ── */
+.ax-logo-icon {
+  animation: ax-spin-slow 14s linear infinite;
+}
+.ax-logo-icon:hover {
+  animation-duration: 4s;
+}
+
+/* ── Tooltip ── */
+.ax-tooltip {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.15s ease;
+  background: var(--ax-surface);
+  color: var(--ax-text-primary);
+  border: 1px solid var(--ax-border-strong);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 60;
+}
+.group:hover .ax-tooltip,
+.ax-tooltip-trigger:hover .ax-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── Stagger children animation helper ── */
+.ax-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.ax-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.ax-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.ax-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.ax-stagger > *:nth-child(5) { animation-delay: 160ms; }
+.ax-stagger > *:nth-child(6) { animation-delay: 200ms; }
+.ax-stagger > *:nth-child(7) { animation-delay: 240ms; }
+.ax-stagger > *:nth-child(8) { animation-delay: 280ms; }
