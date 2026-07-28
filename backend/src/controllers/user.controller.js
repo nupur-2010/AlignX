@@ -285,7 +285,7 @@ const getSocketToken = asyncHandler(async (req, res) => {
         }
         const { accessToken, refreshToken } = await generateAccessRefreshTokens(user._id);
         const socketToken = user.generateSocketToken();
-        const cookieOptions = { httpOnly: true, secure: true };
+        const cookieOptions = { httpOnly: true, secure: true, sameSite: "none" };
         return res
             .status(200)
             .cookie("accessToken", accessToken, cookieOptions)
