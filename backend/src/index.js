@@ -14,7 +14,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: process.env.CORS_ORIGIN || "https://align-x-git-main-nupur-maheshwaris-projects.vercel.app",
+        origin: process.env.CORS_ORIGIN,
         credentials: true,
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     },
