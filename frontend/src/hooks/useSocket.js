@@ -1,27 +1,66 @@
 import { io } from "socket.io-client";
 import { useState, useEffect } from "react";
+import { axiosInstance } from "../lib/axios";
 
 let socket = null;
 let currentToken = null;
 let refreshTimer = null;
+let retryDelay = 1000;
+const MAX_RETRY_DELAY = 30000;
+const SOCKET_TOKEN_REFRESH_INTERVAL = 3 * 60 * 1000;
 
 const BASE = import.meta.env.VITE_BACKEND_URL;
 
 async function fetchToken() {
   try {
-    const res = await fetch(`${BASE}/api/v1/user/socket-token`, {
-      credentials: "include",
-    });
-    if (!res.ok) throw new Error("No session");
-    const json = await res.json();
-    currentToken = json.data.socketToken;
+    const res = await axiosInstance.get("/user/socket-token");
+    currentToken = res.data.data.socketToken;
+    retryDelay = 1000;
+
     clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(fetchToken, 4 * 60 * 1000);
+    refreshTimer = setTimeout(fetchToken, SOCKET_TOKEN_REFRESH_INTERVAL);
+
+    if (!socket?.connected) {
+      reconnectSocket();
+    }
+
     return currentToken;
   } catch {
     currentToken = null;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(fetchToken, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, MAX_RETRY_DELAY);
     return null;
   }
+}
+
+function reconnectSocket() {
+  if (socket) {
+    socket.removeAllListeners();
+    socket.disconnect();
+  }
+
+  if (!currentToken) return null;
+
+  socket = io(BASE, {
+    auth: { token: currentToken },
+    transports: ["websocket"],
+    withCredentials: true,
+    reconnection: true,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 30000,
+  });
+
+  socket.on("connect_error", (error) => {
+    if (error.message === "Unauthorized") {
+      fetchToken();
+    }
+  });
+
+  attachSocketEvents(socket);
+  notify();
+  return socket;
 }
 
 export async function initSocket() {
@@ -37,6 +76,13 @@ export async function initSocket() {
     reconnectionDelay: 1000,
     reconnectionDelayMax: 30000,
   });
+
+  socket.on("connect_error", (error) => {
+    if (error.message === "Unauthorized") {
+      fetchToken();
+    }
+  });
+
   attachSocketEvents(socket);
   notify();
   return socket;
@@ -44,8 +90,13 @@ export async function initSocket() {
 
 export function destroySocket() {
   clearTimeout(refreshTimer);
-  if (socket) { socket.disconnect(); socket = null; }
+  if (socket) {
+    socket.removeAllListeners();
+    socket.disconnect();
+    socket = null;
+  }
   currentToken = null;
+  retryDelay = 1000;
 }
 
 export function getSocketToken() {

@@ -90,6 +90,7 @@ const loginUser = asyncHandler(async (req, res) => {
         httpOnly: true,
         secure: true,
         sameSite: "none",
+        maxAge: 7 * 24 * 60 * 60 * 1000,
     };
     return res
         .status(200)
@@ -238,6 +239,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
             httpOnly: true,
             secure: true,
             sameSite: "none",
+            maxAge: 7 * 24 * 60 * 60 * 1000,
         };
         return res
             .status(200)
@@ -283,13 +285,9 @@ const getSocketToken = asyncHandler(async (req, res) => {
         if (!user || incomingRefreshToken !== user.refreshToken) {
             throw new APIerror(401, "Invalid refresh token");
         }
-        const { accessToken, refreshToken } = await generateAccessRefreshTokens(user._id);
         const socketToken = user.generateSocketToken();
-        const cookieOptions = { httpOnly: true, secure: true, sameSite: "none" };
         return res
             .status(200)
-            .cookie("accessToken", accessToken, cookieOptions)
-            .cookie("refreshToken", refreshToken, cookieOptions)
             .json(
                 new APIresponse(200, { socketToken }, "Socket token generated"),
             );

@@ -5,7 +5,11 @@ export const useGetUser = () => {
   const authUser = useQuery({
     queryKey: ["authUser"],
     queryFn: getUser,
-    retry: false,
+    retry: 1,
+    retryDelay: 1000,
+    staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    networkMode: "online",
   });
   return {
     isLoading: authUser.isLoading,
