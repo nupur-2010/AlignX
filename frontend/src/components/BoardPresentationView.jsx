@@ -466,7 +466,7 @@ const SlideContent = memo(function SlideContent({ slide, onEditorReady, socket, 
 
   return (
     <div className="flex-1 flex flex-col relative" style={{ minHeight: 0 }}>
-      <Tldraw onMount={handleMount} components={slideComponents} shapeUtils={slideShapeUtils} assetUtils={slideAssetUtils} className="tl-embedded" options={slideOptions} licenseKey="tldraw-2026-08-11/WyJfaGNvUF9rayIsWyIqIl0sMTYsIjIwMjYtMDgtMTEiXQ.Ex+QRwGptkMJDo1icDqmhZd8HJMg7uFxPTXNFUkrBg6+wWvNv0l3XjmH+ARIwHebXifjG2yvJDN4lxlD0y0tFQ">
+      <Tldraw onMount={handleMount} components={slideComponents} shapeUtils={slideShapeUtils} assetUtils={slideAssetUtils} className="tl-embedded" options={slideOptions} licenseKey={import.meta.env.VITE_TLDRAW_LICENSE_KEY}>
         <MobileStylePanel />
       </Tldraw>
     </div>

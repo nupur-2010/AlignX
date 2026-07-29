@@ -1457,7 +1457,7 @@ export const BoardCanvasPage = () => {
           assets={memoAssets}
           shapeUtils={memoShapeUtils}
           assetUtils={memoAssetUtils}
-          licenseKey="tldraw-2026-08-11/WyJfaGNvUF9rayIsWyIqIl0sMTYsIjIwMjYtMDgtMTEiXQ.Ex+QRwGptkMJDo1icDqmhZd8HJMg7uFxPTXNFUkrBg6+wWvNv0l3XjmH+ARIwHebXifjG2yvJDN4lxlD0y0tFQ"
+          licenseKey={import.meta.env.VITE_TLDRAW_LICENSE_KEY}
         >
           <CanvasToolbar boardType={board?.type} />
         </Tldraw>
