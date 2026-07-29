@@ -473,7 +473,7 @@ const PageContent = memo(function PageContent({ slide, pageIndex, isActive, onAc
 
   return (
     <div className="flex-1 flex flex-col relative" style={{ minHeight: 0 }}>
-      <Tldraw onMount={handleMount} components={pageComponents} shapeUtils={pageShapeUtils} assetUtils={pageAssetUtils} className="tl-embedded" options={pageOptions}>
+      <Tldraw onMount={handleMount} components={pageComponents} shapeUtils={pageShapeUtils} assetUtils={pageAssetUtils} className="tl-embedded" options={pageOptions} licenseKey="tldraw-2026-08-11/WyJfaGNvUF9rayIsWyIqIl0sMTYsIjIwMjYtMDgtMTEiXQ.Ex+QRwGptkMJDo1icDqmhZd8HJMg7uFxPTXNFUkrBg6+wWvNv0l3XjmH+ARIwHebXifjG2yvJDN4lxlD0y0tFQ">
         <MobileStylePanel />
       </Tldraw>
     </div>

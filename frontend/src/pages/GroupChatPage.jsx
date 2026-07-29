@@ -1339,26 +1339,26 @@ export const GroupChatPage = () => {
           PROFILE MODAL
       ════════════════════════════════════════════════════════════════ */}
       {isProfileOpen && selectedProfileUser && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4">
+        <div className="absolute inset-0 z-60 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-[var(--ax-bg)]/80 backdrop-blur-md" onClick={() => setIsProfileOpen(false)} />
           <div className="relative w-full max-w-sm bg-[var(--ax-bg-elevated)]/95 backdrop-blur-xl border border-[var(--ax-border)] rounded-3xl overflow-hidden shadow-2xl">
             <button onClick={() => setIsProfileOpen(false)}
               className="absolute top-4 right-4 p-2 bg-[var(--ax-surface)]/50 hover:bg-[var(--ax-surface-hover)] rounded-full text-[var(--ax-text-tertiary)] transition-colors z-10">
               <X size={20} />
             </button>
-            <div className="h-32 bg-linear-to-br from-[var(--ax-gradient-1)] via-[var(--ax-primary-600)] to-[var(--ax-gradient-2)]" />
-            <div className="px-6 pb-8 flex flex-col items-center -mt-12">
+            <div className="h-32 bg-linear-to-br from-[var(--ax-gradient-1)] via-[var(--ax-primary-600)] to-[var(--ax-gradient-4)]" />
+            <div className="px-6 pb-8 flex flex-col items-center -mt-16">
               <div className="relative mb-4">
                 {selectedProfileUser.profilePhoto
-                  ? <img src={selectedProfileUser.profilePhoto} className="w-24 h-24 rounded-3xl object-cover border-4 border-[var(--ax-bg-elevated)] shadow-xl" alt="Profile" />
-                  : <div className="w-24 h-24 rounded-3xl bg-[var(--ax-surface)] border-4 border-[var(--ax-bg-elevated)] flex items-center justify-center text-3xl font-bold text-[var(--ax-text-primary)] shadow-xl">{selectedProfileUser.fullname?.charAt(0).toUpperCase() || "?"}</div>
+                  ? <img src={selectedProfileUser.profilePhoto} className="w-32 h-32 rounded-3xl object-cover border-4 border-[var(--ax-bg-elevated)] shadow-xl" alt="Profile" />
+                  : <div className="w-32 h-32 rounded-3xl bg-[var(--ax-surface)] border-4 border-[var(--ax-bg-elevated)] flex items-center justify-center text-4xl font-bold text-[var(--ax-text-primary)] shadow-xl">{selectedProfileUser.fullname?.charAt(0).toUpperCase() || "?"}</div>
                 }
                 {onlineUsers.includes(selectedProfileUser._id?.toString()) && (
                   <div className="absolute bottom-1 right-1 w-5 h-5 bg-[var(--ax-success-500)] border-4 border-[var(--ax-bg-elevated)] rounded-full shadow-lg shadow-[var(--ax-success-500)]/30" />
                 )}
               </div>
-              <h3 className="text-xl font-display font-bold text-[var(--ax-text-primary)]">@{selectedProfileUser.username}</h3>
-              <p className="text-[var(--ax-primary-400)] text-sm font-medium mb-2">{selectedProfileUser.fullname}</p>
+              <h3 className="text-xl font-bold text-[var(--ax-text-primary)]">@{selectedProfileUser.username}</h3>
+              <p className="text-[var(--ax-primary-400)] text-sm font-medium mb-6">{selectedProfileUser.fullname}</p>
               {getMemberRole(selectedProfileUser._id) === "admin" && (
                 <span className="mb-4 flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--ax-warning-500)]/10 border border-[var(--ax-warning-500)]/20">
                   <Crown className="w-3 h-3 text-[var(--ax-warning-500)]" />
@@ -1366,13 +1366,13 @@ export const GroupChatPage = () => {
                 </span>
               )}
               <div className="w-full space-y-3">
-                <div className="p-4 bg-[var(--ax-bg)]/50 rounded-2xl border border-[var(--ax-border)]">
-                  <span className="text-[10px] font-black text-[var(--ax-text-tertiary)] uppercase tracking-widest block mb-1">About</span>
-                  <p className="text-sm text-[var(--ax-text-secondary)]">{selectedProfileUser.bio || "—"}</p>
-                </div>
-                <div className="p-4 bg-[var(--ax-bg)]/50 rounded-2xl border border-[var(--ax-border)]">
-                  <span className="text-[10px] font-black text-[var(--ax-text-tertiary)] uppercase tracking-widest block mb-1">Location</span>
+                <div className="p-4 bg-[var(--ax-bg)]/50 rounded-2xl border border-[var(--ax-surface)]/50">
+                  <span className="text-[10px] font-black text-[var(--ax-text-tertiary)] uppercase tracking-widest block mb-1">LOCATION</span>
                   <p className="text-sm text-[var(--ax-text-secondary)]">{selectedProfileUser.location || "—"}</p>
+                </div>
+                <div className="p-4 bg-[var(--ax-bg)]/50 rounded-2xl border border-[var(--ax-surface)]/50">
+                  <span className="text-[10px] font-black text-[var(--ax-text-tertiary)] uppercase tracking-widest block mb-1">ABOUT</span>
+                  <p className="text-sm text-[var(--ax-text-secondary)]">{selectedProfileUser.bio || "—"}</p>
                 </div>
               </div>
             </div>
